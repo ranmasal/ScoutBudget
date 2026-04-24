@@ -149,8 +149,24 @@ let state = {
   collapsed: new Set()
 };
 
+// ─── DEVICE DETECTION ───
+function detectMobile() {
+  const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+  const isSmallScreen = window.innerWidth <= 768;
+  const isMobileUA = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+
+  if (isTouchDevice && (isSmallScreen || isMobileUA)) {
+    document.body.classList.add('mobile');
+  } else {
+    document.body.classList.remove('mobile');
+  }
+}
+
 // ─── INIT ───
 function init() {
+  detectMobile();
+  window.addEventListener('resize', detectMobile);
+
   const saved = localStorage.getItem(STORAGE_KEY);
   if (saved) {
     try {
@@ -228,6 +244,7 @@ function renderBudget() {
           ${escapeHtml(cat.name)}
         </div>
         <div class="category-total">${fmtMoney(catTotal)}</div>
+      </div>
       <div class="category-items">
         ${itemsHtml}
       </div>
@@ -267,8 +284,10 @@ function renderLineCard(it) {
         <div class="line-field full-width">
           <label>Line Total</label>
           <div class="value-display total">${fmtMoney(total)}</div>
-          <div class="freq-note">${freqLabel}${it.freq !== 1 ? ' &middot; ' + it.freq + '&times;/year' : ''}</div>
+          <div class="freq-note">${freqLabel}${it.freq !== 1 ? ' · ' + it.freq + '×/year' : ''}</div>
+        </div>
       </div>
+    </div>
   `;
 }
 
@@ -502,3 +521,4 @@ function exportCSV() {
 
 // ─── START ───
 init();
+

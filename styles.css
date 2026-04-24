@@ -20,6 +20,7 @@ body {
   color: var(--text);
   line-height: 1.5;
   min-height: 100vh;
+  -webkit-text-size-adjust: 100%;
 }
 
 .app {
@@ -52,6 +53,7 @@ body {
   display: flex; align-items: center; justify-content: center;
   font-size: 26px;
   font-weight: 700;
+  flex-shrink: 0;
 }
 
 .header-brand h1 {
@@ -80,6 +82,9 @@ body {
   cursor: pointer;
   transition: all 0.15s;
   font-family: inherit;
+  min-height: 44px;
+  min-width: 44px;
+  touch-action: manipulation;
 }
 
 .btn-primary {
@@ -157,6 +162,8 @@ body {
   text-align: center;
   cursor: pointer;
   transition: all 0.2s;
+  min-height: 44px;
+  touch-action: manipulation;
 }
 
 .role-card:hover {
@@ -207,6 +214,7 @@ body {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.5px;
+  flex-shrink: 0;
 }
 
 .budget-title-group h2 {
@@ -214,6 +222,8 @@ body {
   font-weight: 600;
   border-bottom: 2px dashed transparent;
   padding: 2px 4px;
+  word-break: break-word;
+  min-width: 0;
 }
 
 .budget-title-group h2:focus {
@@ -242,8 +252,9 @@ body {
   padding: 8px 10px;
   border: 1px solid var(--border);
   border-radius: 6px;
-  font-size: 14px;
+  font-size: 16px;
   font-family: inherit;
+  min-height: 44px;
 }
 
 .meta-field input:focus {
@@ -310,6 +321,8 @@ body {
   background: #f8fafc;
   cursor: pointer;
   user-select: none;
+  min-height: 44px;
+  touch-action: manipulation;
 }
 
 .category-header:hover { background: #f1f5f9; }
@@ -320,12 +333,17 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
+  min-width: 0;
+  word-break: break-word;
+  flex: 1;
+  padding-right: 12px;
 }
 
 .category-toggle {
   font-size: 12px;
   color: var(--text-muted);
   transition: transform 0.2s;
+  flex-shrink: 0;
 }
 
 .category.collapsed .category-toggle { transform: rotate(-90deg); }
@@ -334,6 +352,7 @@ body {
   font-weight: 600;
   color: var(--scout-blue);
   font-size: 14px;
+  flex-shrink: 0;
 }
 
 .category-items {
@@ -375,12 +394,15 @@ body {
   font-size: 14px;
   color: var(--text);
   flex: 1;
+  word-break: break-word;
+  min-width: 0;
 }
 
 .line-card-desc {
   font-size: 12px;
   color: var(--text-muted);
   margin-top: 2px;
+  word-break: break-word;
 }
 
 .line-card-delete {
@@ -389,9 +411,13 @@ body {
   color: var(--text-muted);
   cursor: pointer;
   font-size: 16px;
-  padding: 2px;
-  border-radius: 4px;
+  padding: 6px;
+  border-radius: 6px;
   line-height: 1;
+  min-height: 44px;
+  min-width: 44px;
+  touch-action: manipulation;
+  flex-shrink: 0;
 }
 
 .line-card-delete:hover {
@@ -428,10 +454,12 @@ body {
   padding: 7px 10px;
   border: 1px solid var(--border);
   border-radius: 6px;
-  font-size: 14px;
+  font-size: 16px;
   font-family: inherit;
   background: #fff;
   transition: border-color 0.15s;
+  min-height: 44px;
+  width: 100%;
 }
 
 .line-field input:focus {
@@ -509,8 +537,9 @@ body {
   border: 1px solid var(--border);
   border-radius: 6px;
   font-family: inherit;
-  font-size: 14px;
+  font-size: 16px;
   resize: vertical;
+  min-height: 44px;
 }
 
 .budget-notes textarea:focus {
@@ -537,6 +566,8 @@ body {
   border-radius: var(--radius);
   width: 100%;
   max-width: 460px;
+  max-height: 90vh;
+  overflow-y: auto;
   box-shadow: var(--shadow-lg);
   animation: modalIn 0.2s ease;
 }
@@ -564,6 +595,9 @@ body {
   font-size: 22px;
   color: var(--text-muted);
   cursor: pointer;
+  min-height: 44px;
+  min-width: 44px;
+  touch-action: manipulation;
 }
 
 .modal-body {
@@ -589,8 +623,9 @@ body {
   padding: 10px 12px;
   border: 1px solid var(--border);
   border-radius: 6px;
-  font-size: 14px;
+  font-size: 16px;
   font-family: inherit;
+  min-height: 44px;
 }
 
 .form-field input:focus,
@@ -624,9 +659,288 @@ body {
   .line-card { break-inside: avoid; }
 }
 
-/* RESPONSIVE */
-@media (max-width: 640px) {
-  .category-items { grid-template-columns: 1fr; }
-  .role-cards { grid-template-columns: 1fr; }
-  .budget-meta { grid-template-columns: 1fr 1fr; }
+/* ============================================================
+   TABLET BREAKPOINT (max-width: 768px)
+   ============================================================ */
+@media (max-width: 768px) {
+  .app {
+    padding: 16px;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .header-actions {
+    width: 100%;
+    justify-content: stretch;
+  }
+
+  .header-actions .btn {
+    flex: 1;
+    font-size: 13px;
+    padding: 12px 8px;
+    text-align: center;
+  }
+
+  .role-intro h2 {
+    font-size: 22px;
+  }
+
+  .role-intro p {
+    font-size: 14px;
+  }
+
+  .role-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .role-card {
+    padding: 24px 20px;
+  }
+
+  .budget-header {
+    padding: 18px;
+  }
+
+  .budget-title-group h2 {
+    font-size: 18px;
+  }
+
+  .budget-meta {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .budget-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .toolbar-spacer {
+    display: none;
+  }
+
+  .budget-totals {
+    width: 100%;
+    text-align: center;
+  }
+
+  .total-block {
+    align-items: center;
+  }
+
+  .category-header {
+    padding: 14px 16px;
+  }
+
+  .category-name {
+    font-size: 14px;
+  }
+
+  .category-items {
+    padding: 12px;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .line-card {
+    padding: 14px;
+  }
+
+  .modal {
+    padding: 12px;
+    align-items: flex-end;
+  }
+
+  .modal-content {
+    max-height: 85vh;
+    border-radius: 16px 16px 0 0;
+  }
 }
+
+/* ============================================================
+   PHONE BREAKPOINT (max-width: 480px)
+   ============================================================ */
+@media (max-width: 480px) {
+  .app {
+    padding: 10px;
+  }
+
+  .header-brand h1 {
+    font-size: 18px;
+  }
+
+  .logo {
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+  }
+
+  .header-actions {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .header-actions .btn {
+    width: 100%;
+    font-size: 14px;
+  }
+
+  .role-intro h2 {
+    font-size: 20px;
+  }
+
+  .role-card h3 {
+    font-size: 18px;
+  }
+
+  .budget-header {
+    padding: 14px;
+  }
+
+  .budget-title-group {
+    gap: 8px;
+  }
+
+  .budget-title-group h2 {
+    font-size: 16px;
+  }
+
+  .role-badge {
+    font-size: 10px;
+    padding: 3px 8px;
+  }
+
+  .budget-meta {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .meta-field input {
+    padding: 10px 12px;
+    font-size: 16px;
+  }
+
+  .budget-toolbar {
+    gap: 8px;
+  }
+
+  .btn {
+    font-size: 14px;
+    padding: 12px 14px;
+    min-height: 48px;
+  }
+
+  .total-value {
+    font-size: 20px;
+  }
+
+  .category-header {
+    padding: 12px 14px;
+    min-height: 48px;
+  }
+
+  .category-name {
+    font-size: 13px;
+  }
+
+  .category-total {
+    font-size: 13px;
+  }
+
+  .category-items {
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .line-card {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .line-card-title {
+    font-size: 13px;
+  }
+
+  .line-fields {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .line-field.full-width {
+    grid-column: 1 / -1;
+  }
+
+  .line-field label {
+    font-size: 10px;
+  }
+
+  .line-field input {
+    padding: 10px 12px;
+    font-size: 16px;
+    min-height: 48px;
+  }
+
+  .line-field .value-display {
+    font-size: 15px;
+    padding: 10px 12px;
+  }
+
+  .line-field .value-display.total {
+    font-size: 18px;
+  }
+
+  .line-card-delete {
+    min-height: 48px;
+    min-width: 48px;
+    font-size: 18px;
+  }
+
+  .budget-notes {
+    padding: 14px;
+  }
+
+  .budget-notes textarea {
+    font-size: 16px;
+    min-height: 80px;
+  }
+
+  .modal {
+    padding: 0;
+  }
+
+  .modal-content {
+    border-radius: 16px 16px 0 0;
+    max-height: 92vh;
+  }
+
+  .modal-header {
+    padding: 16px;
+  }
+
+  .modal-body {
+    padding: 16px;
+  }
+
+  .modal-footer {
+    padding: 12px 16px;
+    flex-direction: column-reverse;
+    gap: 8px;
+  }
+
+  .modal-footer .btn {
+    width: 100%;
+    text-align: center;
+    min-height: 48px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+

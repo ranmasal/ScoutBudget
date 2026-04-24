@@ -283,7 +283,24 @@ There's no undo button. If you delete an item or category, you'll need to add it
 
 ### Can I use this on my phone or tablet?
 
-**Yes**, but the small screen makes editing harder. ScoutBudget works best on a laptop or desktop computer. On mobile, you can view and print budgets but editing may be tricky.
+**Yes!** ScoutBudget is designed to work on phones, tablets, and computers.
+
+**On a phone:**
+- The layout automatically adjusts to fit your screen.
+- All buttons and input boxes are sized for easy tapping (no tiny text).
+- When you tap into a number box, your phone's number keyboard appears.
+- Categories collapse into a single column so everything fits.
+- Buttons at the top may stack vertically to save space.
+
+**For the best experience:**
+- **Turn your phone sideways (landscape mode)** for more room while editing.
+- Use **Chrome or Safari** on your phone for best compatibility.
+- If numbers look cut off, try zooming out by pinching with two fingers.
+
+**On a tablet:**
+- Works great in both portrait and landscape.
+- The layout adjusts automatically.
+- Everything is tap-friendly.
 
 ### What browsers work best?
 
