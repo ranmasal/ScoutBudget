@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScoutBudget — Scouting America Budget Planner</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="app">
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header-brand">
+        <div class="logo">⚜</div>
+        <div>
+          <h1>ScoutBudget</h1>
+          <p class="subtitle">Scouting America Budget Planner</p>
+        </div>
+      <div class="header-actions">
+        <button id="btn-new-budget" class="btn btn-secondary" title="Start a new budget">+ New Budget</button>
+        <button id="btn-export-csv" class="btn btn-secondary" title="Export to CSV">📥 Export CSV</button>
+        <button id="btn-print" class="btn btn-secondary" title="Print / Save as PDF">🖨️ Print</button>
+      </div>
+    </header>
+
+    <!-- ROLE SELECTION SCREEN -->
+    <section id="screen-role" class="screen screen-active">
+      <div class="role-intro">
+        <h2>Welcome, Finance Chair!</h2>
+        <p>Select your role to build a customized budget sheet.</p>
+      </div>
+      <div class="role-cards">
+        <button class="role-card" data-role="scoutmaster">
+          <div class="role-icon">🎯</div>
+          <h3>Scoutmaster</h3>
+          <p>Budget for rank advancement, merit badges, camping trips, outings, awards, and scout activities.</p>
+        </button>
+        <button class="role-card" data-role="quartermaster">
+          <div class="role-icon">🎒</div>
+          <h3>Quartermaster</h3>
+          <p>Budget for equipment: trailer, chuck boxes, cooking gear, tents, tools, and maintenance.</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- BUDGET SCREEN -->
+    <section id="screen-budget" class="screen">
+      <div class="budget-header">
+        <div class="budget-title-group">
+          <span id="role-badge" class="role-badge">Scoutmaster</span>
+          <h2 id="budget-title" contenteditable="true">Troop 123 — 2026 Annual Budget</h2>
+        </div>
+        <div class="budget-meta">
+          <div class="meta-field">
+            <label>Troop #</label>
+            <input type="text" id="troop-number" placeholder="e.g. 123" />
+          </div>
+          <div class="meta-field">
+            <label>Fiscal Year</label>
+            <input type="number" id="fiscal-year" value="2026" />
+          </div>
+          <div class="meta-field">
+            <label>Prepared By</label>
+            <input type="text" id="prepared-by" placeholder="Your name" />
+          </div>
+          <div class="meta-field">
+            <label>Date</label>
+            <input type="date" id="budget-date" />
+          </div>
+      </div>
+
+      <div class="budget-toolbar">
+        <button id="btn-add-line" class="btn btn-primary">+ Add Line Item</button>
+        <button id="btn-add-category" class="btn btn-secondary">+ Add Category</button>
+        <div class="toolbar-spacer"></div>
+        <div class="budget-totals">
+          <div class="total-block">
+            <span class="total-label">Total Budget</span>
+            <span id="total-budget" class="total-value">$0.00</span>
+          </div>
+      </div>
+
+      <div id="budget-sheet" class="budget-sheet">
+        <!-- Categories and line items injected by JS -->
+      </div>
+
+      <div class="budget-notes">
+        <h4>Notes & Assumptions</h4>
+        <textarea id="budget-notes" placeholder="Add any notes about assumptions, fundraising plans, or special considerations..."></textarea>
+      </div>
+    </section>
+  </div>
+
+  <!-- ADD LINE ITEM MODAL -->
+  <div id="modal-line" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Add Line Item</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-field">
+          <label>Category</label>
+          <select id="line-category"></select>
+        </div>
+        <div class="form-field">
+          <label>Item Name</label>
+          <input type="text" id="line-name" placeholder="e.g. Summer Camp Fees" />
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label>Quantity</label>
+            <input type="number" id="line-qty" value="1" min="0" />
+          </div>
+          <div class="form-field">
+            <label>Unit Cost ($)</label>
+            <input type="number" id="line-cost" value="0" min="0" step="0.01" />
+          </div>
+        <div class="form-field">
+          <label>Frequency</label>
+          <select id="line-freq">
+            <option value="1">One-time</option>
+            <option value="12">Monthly</option>
+            <option value="4">Quarterly</option>
+            <option value="2">Bi-annual</option>
+            <option value="52">Weekly</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Description (optional)</label>
+          <textarea id="line-desc" rows="2" placeholder="Additional details..."></textarea>
+        </div>
+      <div class="modal-footer">
+        <button id="btn-save-line" class="btn btn-primary">Add Item</button>
+        <button class="btn btn-ghost modal-cancel">Cancel</button>
+      </div>
+  </div>
+
+  <!-- ADD CATEGORY MODAL -->
+  <div id="modal-category" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Add Category</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-field">
+          <label>Category Name</label>
+          <input type="text" id="cat-name" placeholder="e.g. High Adventure" />
+        </div>
+      <div class="modal-footer">
+        <button id="btn-save-category" class="btn btn-primary">Add Category</button>
+        <button class="btn btn-ghost modal-cancel">Cancel</button>
+      </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
