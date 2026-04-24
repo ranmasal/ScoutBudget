@@ -4,6 +4,18 @@
 
 ---
 
+## 🌐 Use It Right Now (No Download Needed!)
+
+**Click here to open ScoutBudget in your browser:**
+
+### 👉 **[https://ranmasal.github.io/ScoutBudget/](https://ranmasal.github.io/ScoutBudget/)**
+
+That's it. No downloading, no installing, no unzipping. The app opens just like any other website.
+
+> **Note:** Your budget is saved in your browser only. If you want to keep a backup, use the **"Export CSV"** button inside the app.
+
+---
+
 ## What is ScoutBudget?
 
 ScoutBudget helps you build and manage your troop's annual budget right in your web browser. It comes with pre-filled templates for common troop expenses — you just adjust the numbers to match your troop's size and plans.
@@ -12,7 +24,9 @@ Your work is saved automatically, even if you close the page.
 
 ---
 
-## How to Get Started (For First-Time Users)
+## Prefer to Use It Offline? Download Instead
+
+If you want to use ScoutBudget without internet, or you want to keep the files on your computer, follow these steps:
 
 ### Step 1: Download the Files
 
@@ -242,7 +256,9 @@ If you want to start a completely new budget:
 
 ### Do I need the internet to use ScoutBudget?
 
-**No.** Once you've downloaded the files and opened `index.html`, ScoutBudget works completely offline. You only need the internet to download it the first time.
+**If using the web link:** Yes, you need internet to open the page, but once it's loaded, it works without a connection.
+
+**If you downloaded the files:** No. Once you've opened `index.html`, ScoutBudget works completely offline.
 
 ### Will my budget be saved if I close my browser?
 
@@ -314,7 +330,7 @@ No frameworks, no build steps, no servers. It just works.
 
 If something isn't working:
 
-1. Make sure you opened `index.html` in a modern browser (Chrome, Edge, Firefox, Safari).
+1. Make sure you opened ScoutBudget in a modern browser (Chrome, Edge, Firefox, Safari).
 2. Try refreshing the page with **F5** or **Ctrl+R** (Windows) / **Cmd+R** (Mac).
 3. If numbers aren't updating, make sure you pressed **Enter** after typing.
 4. If the page looks broken, try zooming to 100% (**Ctrl+0** on Windows, **Cmd+0** on Mac).
@@ -322,4 +338,3 @@ If something isn't working:
 ---
 
 *Built with 🏕️ for Scouting America adult volunteers.*
-
