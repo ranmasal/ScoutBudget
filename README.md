@@ -1,192 +1,325 @@
 # ScoutBudget
 
-> A clean, client-side budget planner for **Scouting America** troops — built specifically for **Scoutmasters** (program budget) and **Quartermasters** (equipment budget).
-
-**[Open ScoutBudget →](index.html)** *(No installation required — just open in your browser)*
+> A simple, free budget planner for **Scouting America** troops. Built for **Scoutmasters** (program budgets) and **Quartermasters** (equipment budgets). No sign-up, no fees, no tech skills required.
 
 ---
 
-## Quick Start
+## What is ScoutBudget?
 
-1. Download or clone this repository.
-2. Open `index.html` in any modern browser (Chrome, Edge, Firefox, Safari).
-3. Choose your role on the welcome screen.
-4. Your budget is automatically saved to your browser's local storage — close the tab and come back anytime.
+ScoutBudget helps you build and manage your troop's annual budget right in your web browser. It comes with pre-filled templates for common troop expenses — you just adjust the numbers to match your troop's size and plans.
 
----
-
-## User Roles
-
-### Scoutmaster — Program Budget
-Manages the troop's **annual program budget**, including:
-
-- Rank Advancement (handbooks, patches, Court of Honor)
-- Merit Badges (pamphlets, sashes, counselor registration)
-- Camping & Outings (summer camp, monthly campouts, high adventure)
-- Awards & Recognition (Scout Spirit, Eagle ceremonies, service stars)
-- Training & Youth Protection (YPT, Wood Badge, IOLS)
-- Insurance & Registrations (BSA annual fees, accident insurance)
-- Communications (website hosting, newsletters)
-
-### Quartermaster — Equipment Budget
-Manages the troop's **equipment and trailer budget**, including:
-
-- Trailer & Transport (maintenance, insurance, registration)
-- Cooking Gear (stoves, fuel, Dutch ovens, coolers)
-- Tents & Sleeping (replacement tents, ground cloths, loaner sleeping bags)
-- Tools & Maintenance (axes, shovels, rope, duct tape, repair kits)
-- Safety & First Aid (troop first aid kits, fire extinguishers, bear bags)
-- Lighting & Electronics (lanterns, headlamps, batteries, solar chargers)
-- Flags & Ceremonial (U.S. flag, troop flag, portable flagpole)
+Your work is saved automatically, even if you close the page.
 
 ---
 
-## How To Use
+## How to Get Started (For First-Time Users)
 
-### Adjusting Quantity
-Each line item card has a **Qty** field:
+### Step 1: Download the Files
 
-1. Click inside the small **Qty** input box on the left side of the card.
-2. Type any number (whole numbers or decimals like `1.5`).
-3. Press **Enter** or click outside the box.
-4. The **Line Total** updates automatically.
+You don't need to create an account or install anything. Just download the files to your computer:
 
-> **Tip:** There are no up/down spinner arrows — type freely without the page jumping around.
+**On this page, look for the green button that says "Code"**
 
-### Adjusting Unit Cost
-Each line item card has a **Unit Cost ($)** field:
+1. Click the **green "Code"** button (it's near the top of this page, to the right of the blue "About" section).
+2. A small menu will pop up.
+3. Click **"Download ZIP"**.
+4. Your computer will download a file called `ScoutBudget-main.zip` (or just `ScoutBudget.zip`).
 
-1. Click inside the **Unit Cost** input box on the right side of the card.
-2. Type the price (e.g., `25.00` or `120.50`).
-3. Press **Enter** or click outside the box.
-4. The **Line Total** updates automatically.
+**If you don't see a green "Code" button**, scroll up to the very top of this page. It's a bright green button on the right side.
 
-### Adding a Line Item
-1. Click the **"+ Add Line Item"** button in the toolbar.
-2. Choose a **Category** from the dropdown.
-3. Enter the **Item Name**.
-4. Set **Quantity** and **Unit Cost**.
-5. Choose a **Frequency** (once, monthly, quarterly, bi-annual, weekly).
-6. Add an optional **Description** for context.
-7. Click **Save Item**.
+---
 
-### Removing a Line Item
-1. Find the card for the item you want to remove.
-2. Click the **🗑️ (trash)** button in the top-right corner of the card.
-3. The item is removed immediately and the category total recalculates.
+### Step 2: Open the ZIP File
 
-### Adding a Category
-1. Click the **"+ Add Category"** button in the toolbar.
-2. Enter a **Category Name**.
-3. Click **Save Category**.
-4. The new category appears at the bottom of the budget sheet.
+A ZIP file is just a folder that has been compressed (squished) so it's easier to download.
 
-### Collapsing / Expanding Categories
-- Click anywhere on a **category header bar** (the blue-gray bar with the category name and total) to collapse or expand it.
-- The ▼ arrow rotates to show the collapsed state.
+**On Windows:**
+1. Open your **Downloads** folder (usually found in File Explorer).
+2. Find `ScoutBudget-main.zip`.
+3. Right-click on it and choose **"Extract All..."**.
+4. Click **"Extract"** in the window that pops up.
+5. A new folder called `ScoutBudget-main` will appear.
 
-### Editing the Budget Title
-- Click directly on the budget title (e.g., *"Troop Annual Budget — Scoutmaster"*).
-- Type your custom title.
-- Click outside or press Enter to save.
+**On Mac:**
+1. Open your **Downloads** folder (in Finder).
+2. Double-click `ScoutBudget-main.zip`.
+3. A new folder called `ScoutBudget-main` will appear.
 
-### Filling in Troop Metadata
-At the top of the budget, fill in:
-- **Troop Number**
-- **Fiscal Year**
-- **Prepared By**
-- **Date**
+**On Chromebook:**
+1. Open the **Files** app.
+2. Go to **Downloads**.
+3. Right-click `ScoutBudget-main.zip` and choose **"Extract"**.
+4. A new folder called `ScoutBudget-main` will appear.
 
-These fields save automatically when you change them.
+---
 
-### Adding Notes
-Scroll to the bottom of the budget and use the **Notes** text area for any additional context, assumptions, or reminders. Notes save automatically as you type.
+### Step 3: Open the App
+
+Inside the `ScoutBudget-main` folder, you'll see several files. Look for one named **`index.html`**.
+
+1. Double-click **`index.html`**.
+2. It will open in your web browser (Chrome, Edge, Safari, or Firefox).
+3. That's it! You're using ScoutBudget.
+
+> **Tip:** If `index.html` doesn't open in a browser, right-click it, choose **"Open with"**, and select your web browser (Chrome, Edge, Safari, etc.).
+
+---
+
+### Step 4: Save Your Work
+
+ScoutBudget automatically saves your budget in your browser. However, **if you clear your browser history or use a different computer, your work will be gone**.
+
+To keep your budget safe:
+- Click the **"Export CSV"** button at the top of the page.
+- This downloads a spreadsheet file you can open in Excel or Google Sheets.
+- Keep this file as your backup.
+
+---
+
+## What You Can Do
+
+### Choose Your Role
+
+When you first open ScoutBudget, you'll see two big cards:
+
+| Role | Who It's For | What It Covers |
+|------|-------------|----------------|
+| **Scoutmaster** | The person in charge of the troop's program | Summer camp, campouts, merit badges, awards, training, registrations |
+| **Quartermaster** | The person who takes care of troop equipment | Trailer, tents, cooking gear, tools, first aid kits, flags |
+
+Click the card that matches your job.
+
+---
+
+### Adjust a Quantity
+
+Every item has a small box labeled **"Qty"** (short for Quantity):
+
+1. Click inside the small **Qty** box.
+2. Type a number (like `10` or `25`).
+3. Press the **Enter** key on your keyboard, or click somewhere else on the page.
+4. The total at the bottom of the card will update automatically.
+
+> **Note:** There are no little up/down arrows. Just click and type the number you want.
+
+---
+
+### Adjust a Unit Cost
+
+Every item has a box labeled **"Unit Cost ($)"**:
+
+1. Click inside the **Unit Cost** box.
+2. Type the price (like `20.00` or `350.50`).
+3. Press **Enter** or click somewhere else.
+4. The total updates automatically.
+
+---
+
+### Add a New Item
+
+1. Click the **"+ Add Line Item"** button at the top of the page.
+2. A small window (called a "modal") will pop up.
+3. Pick which **Category** the item belongs to from the dropdown list.
+4. Type the **Item Name** (for example, "Propane fuel").
+5. Enter the **Quantity** and **Unit Cost**.
+6. Pick a **Frequency**:
+   - **One-time** — you buy it once this year
+   - **Monthly** — you pay for it every month (multiplies by 12)
+   - **Quarterly** — four times a year
+   - **Bi-annual** — twice a year
+   - **Weekly** — 52 times a year
+7. Add a **Description** if you want (optional, but helpful for other leaders).
+8. Click the **"Save Item"** button.
+
+Your new item appears in the category you chose.
+
+---
+
+### Remove an Item
+
+1. Find the card for the item you want to delete.
+2. Click the **trash can icon** (🗑️) in the top-right corner of that card.
+3. The item disappears immediately.
+
+> **There is no "Are you sure?" warning.** If you delete something by accident, you can add it back with the "+ Add Line Item" button.
+
+---
+
+### Add a New Category
+
+Categories are the blue-gray bars with names like "Camping & Outings" or "Cooking Gear."
+
+1. Click the **"+ Add Category"** button at the top of the page.
+2. Type a name for your new category (for example, "Fundraising" or "Religious Emblems").
+3. Click **"Save Category"**.
+4. Your new category appears at the bottom of the list.
+
+---
+
+### Collapse or Expand a Category
+
+If you have a lot of categories and want to focus on just one:
+
+1. Click anywhere on the **blue-gray category bar** (the bar with the name and total).
+2. The items inside will hide (collapse).
+3. Click the bar again to show them (expand).
+
+The little arrow (▼) will point sideways when a category is collapsed.
+
+---
+
+### Change the Budget Title
+
+1. Click directly on the big title at the top (it says something like "Troop Annual Budget — Scoutmaster").
+2. Type your own title.
+3. Click somewhere else or press Enter to save.
+
+---
+
+### Fill in Your Troop's Information
+
+Near the top of the page, you'll see boxes for:
+
+- **Troop Number** — your troop's BSA number
+- **Fiscal Year** — the year you're budgeting for
+- **Prepared By** — your name
+- **Date** — today's date (already filled in)
+
+Just click in each box and type. Your changes save automatically.
+
+---
+
+### Add Notes
+
+Scroll to the very bottom of the page. There's a big text box labeled **Notes**.
+
+Use this for anything you want to remember or share:
+- "Assumes 25 Scouts attending summer camp"
+- "Waiting on council for exact insurance cost"
+- "Flagpole purchase may be delayed to Q2"
+
+Notes save automatically as you type.
 
 ---
 
 ## Exporting Your Budget
 
-### Export to CSV
-1. Click the **"Export CSV"** button in the toolbar.
-2. A `.csv` file downloads automatically.
-3. The filename includes your troop number and fiscal year (e.g., `ScoutBudget_Troop123_2025.csv`).
-4. Open the CSV in Excel, Google Sheets, or any spreadsheet app.
+### Save as a Spreadsheet (CSV)
 
-### Print-Friendly View
-1. Click the **"Print"** button in the toolbar.
-2. The print dialog opens with a clean, formatted layout.
-3. Toolbar buttons, delete icons, and modals are hidden for a professional printout.
+1. Click the **"Export CSV"** button at the top of the page.
+2. A file will download to your computer.
+3. The filename looks like `ScoutBudget_Troop123_2025.csv`.
+4. Open it in **Microsoft Excel**, **Google Sheets**, or **Apple Numbers**.
+
+This is the best way to share your budget with the troop committee, charter organization, or council.
 
 ---
 
-## Starting a New Budget
+### Print Your Budget
 
-1. Click **"New Budget"** in the toolbar.
-2. Confirm the prompt — this clears all current data.
-3. You'll return to the role selection screen to start fresh.
+1. Click the **"Print"** button at the top of the page.
+2. Your browser's print window opens.
+3. Click **Print** or **Save as PDF**.
 
-> **Warning:** This permanently deletes your current budget from local storage. Export your data first if you want to keep it.
-
----
-
-## Data & Privacy
-
-ScoutBudget is **100% client-side**. Your budget data:
-
-- ✅ Is stored only in your browser's **local storage**
-- ✅ Never leaves your computer
-- ✅ Works offline with no internet connection
-- ❌ Is **not** backed up to any server or cloud service
-
-> **Important:** Clearing your browser cache or local storage will delete your budget. Use **Export CSV** to back up important data.
+The printed version hides all the buttons and trash cans so it looks clean and professional.
 
 ---
 
-## File Structure
+## Starting Over
 
-```
-ScoutBudget/
-├── index.html          # Main HTML shell
-├── app.js              # Application logic, templates, state management
-├── styles.css          # Responsive styling with Scouting America colors
-└── README.md           # This file
-```
+If you want to start a completely new budget:
 
----
+1. Click **"New Budget"** at the top of the page.
+2. A message will ask: *"Start a new budget? Your current work will be lost."*
+3. Click **OK** if you're sure.
+4. You'll go back to the role selection screen.
 
-## Keyboard Shortcuts
-
-| Key | Action |
-|-----|--------|
-| `Enter` inside modal inputs | Save the current item/category |
-| `Enter` inside Qty/Cost fields | Commit the value and recalculate |
+> **Important:** This deletes everything. Export your current budget first if you want to keep it.
 
 ---
 
-## Tips for Best Results
+## Common Questions
 
-1. **Use the default templates** as a starting point — they're based on typical troop expenses.
-2. **Adjust quantities** for your troop size (the defaults assume ~20–25 Scouts).
-3. **Set frequencies correctly** — monthly campouts (×12) make a big difference vs. one-time purchases.
-4. **Add descriptions** so other leaders know what each line item covers.
-5. **Export before closing** if you're on a shared computer.
+### Do I need the internet to use ScoutBudget?
+
+**No.** Once you've downloaded the files and opened `index.html`, ScoutBudget works completely offline. You only need the internet to download it the first time.
+
+### Will my budget be saved if I close my browser?
+
+**Yes**, as long as you use the **same computer and browser**. ScoutBudget saves your work inside your browser. However, if you:
+- Clear your browser history/cache
+- Use a different computer
+- Use a different browser (Chrome vs. Edge)
+
+...your budget will not be there. **Always export a CSV as a backup.**
+
+### Can two people edit the budget at the same time?
+
+**No.** ScoutBudget lives on your computer only. If you email the files to another leader, they'll start with an empty budget. The best way to share is to export a CSV and send that.
+
+### Is my data private?
+
+**Yes.** Nothing you type ever leaves your computer. There are no servers, no cloud storage, and no accounts. Your troop's financial data stays on your machine.
+
+### What if I accidentally delete something?
+
+There's no undo button. If you delete an item or category, you'll need to add it back manually. Before making big changes, export a CSV as a backup.
+
+### Can I use this on my phone or tablet?
+
+**Yes**, but the small screen makes editing harder. ScoutBudget works best on a laptop or desktop computer. On mobile, you can view and print budgets but editing may be tricky.
+
+### What browsers work best?
+
+- **Google Chrome** (best)
+- **Microsoft Edge** (best)
+- **Mozilla Firefox** (good)
+- **Apple Safari** (good)
+
+Avoid Internet Explorer — it's too old and may not work correctly.
+
+---
+
+## Who This Is For
+
+| If you are... | ScoutBudget helps you... |
+|---------------|--------------------------|
+| A **Scoutmaster** | Plan summer camp, campouts, merit badges, awards, and training costs |
+| An **Assistant Scoutmaster** | Build a program budget to present at the annual planning meeting |
+| A **Quartermaster** | Track equipment purchases, trailer costs, and replacement gear |
+| A **Troop Committee Chair** | Review and approve troop budgets from your leaders |
+| A **Charter Org Rep** | Understand what the troop needs financially |
 
 ---
 
 ## Technology
 
-- Pure HTML5, CSS3, and vanilla JavaScript — no frameworks, no build step
-- CSS Grid & Flexbox for responsive layout
-- `localStorage` API for persistence
-- Print styles for professional output
+ScoutBudget is built with simple, reliable technology:
+
+- **HTML** — the structure of the page
+- **CSS** — the colors, fonts, and layout
+- **JavaScript** — the math, saving, and interactions
+
+No frameworks, no build steps, no servers. It just works.
 
 ---
 
 ## License
 
-MIT License — free to use, modify, and share with your troop.
+**Free to use.** Share it with your troop, your district, or your council. Modify it if you like. No attribution required.
 
 ---
 
-*Built with 🏕️ for Scouting America leaders.*
+## Need Help?
+
+If something isn't working:
+
+1. Make sure you opened `index.html` in a modern browser (Chrome, Edge, Firefox, Safari).
+2. Try refreshing the page with **F5** or **Ctrl+R** (Windows) / **Cmd+R** (Mac).
+3. If numbers aren't updating, make sure you pressed **Enter** after typing.
+4. If the page looks broken, try zooming to 100% (**Ctrl+0** on Windows, **Cmd+0** on Mac).
+
+---
+
+*Built with 🏕️ for Scouting America adult volunteers.*
 
