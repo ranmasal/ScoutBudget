@@ -200,7 +200,9 @@ function selectRole(role) {
     id: generateId(),
     items: cat.items.map(it => ({ ...it, id: generateId() }))
   }));
+  // Collapse all categories by default — user clicks header to expand
   state.collapsed.clear();
+  state.categories.forEach(cat => state.collapsed.add(cat.id));
 
   showScreen('screen-budget');
   document.getElementById('budget-title').textContent = state.title;
@@ -324,6 +326,8 @@ function bindEvents() {
     }
   });
   document.getElementById('btn-export-csv').addEventListener('click', exportCSV);
+  document.getElementById('btn-import-csv').addEventListener('click', () => document.getElementById('file-import').click());
+  document.getElementById('file-import').addEventListener('change', importCSV);
   document.getElementById('btn-print').addEventListener('click', () => window.print());
 
   // Meta fields
@@ -517,6 +521,143 @@ function exportCSV() {
   a.download = `ScoutBudget_${state.troopNumber || 'Troop'}_${state.fiscalYear}.csv`;
   a.click();
   URL.revokeObjectURL(url);
+}
+
+// ─── IMPORT CSV ───
+function importCSV(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = (event) => {
+    try {
+      const text = event.target.result;
+      const lines = parseCSVLines(text);
+
+      // Parse header metadata
+      let title = '', troop = '', fiscalYear = '', preparedBy = '', date = '', role = '';
+      let dataStartIndex = 0;
+
+      for (let i = 0; i < lines.length; i++) {
+        const cells = lines[i];
+        if (cells.length >= 2) {
+          const key = cells[0].replace(/"/g, '').trim();
+          const val = cells[1].replace(/"/g, '').trim();
+          if (key === 'Title') title = val;
+          else if (key === 'Troop') troop = val;
+          else if (key === 'Fiscal Year') fiscalYear = val;
+          else if (key === 'Prepared By') preparedBy = val;
+          else if (key === 'Date') date = val;
+          else if (key === 'Role') role = val;
+        }
+        if (cells[0] && cells[0].replace(/"/g, '').trim() === 'Category') {
+          dataStartIndex = i + 1;
+          break;
+        }
+      }
+
+      // Parse data rows
+      const categories = [];
+      const catMap = new Map();
+      const freqReverse = { once: 1, monthly: 12, quarterly: 4, 'bi-annual': 2, weekly: 52 };
+
+      for (let i = dataStartIndex; i < lines.length; i++) {
+        const cells = lines[i];
+        if (cells.length < 7) continue;
+        const catName = cells[0].replace(/"/g, '').trim();
+        const itemName = cells[1].replace(/"/g, '').trim();
+        const desc = cells[2].replace(/"/g, '').trim();
+        const qty = parseFloat(cells[3]) || 0;
+        const cost = parseFloat(cells[4]) || 0;
+        const freqLabel = cells[5].replace(/"/g, '').trim().toLowerCase();
+        const freq = freqReverse[freqLabel] || parseFloat(freqLabel) || 1;
+
+        if (!catName || catName.includes('Subtotal') || catName === 'GRAND TOTAL') continue;
+        if (!itemName) continue;
+
+        if (!catMap.has(catName)) {
+          const cat = { id: generateId(), name: catName, items: [] };
+          catMap.set(catName, cat);
+          categories.push(cat);
+        }
+        catMap.get(catName).items.push({
+          id: generateId(), name: itemName, qty, cost, freq, desc
+        });
+      }
+
+      if (categories.length === 0) {
+        alert('No valid budget data found in the CSV. Make sure it is a ScoutBudget export.');
+        return;
+      }
+
+      // Update state
+      state.title = title || 'Imported Budget';
+      state.troopNumber = troop;
+      state.fiscalYear = fiscalYear ? parseInt(fiscalYear) : new Date().getFullYear();
+      state.preparedBy = preparedBy;
+      state.date = date || new Date().toISOString().split('T')[0];
+      state.role = role || state.role;
+      state.categories = categories;
+      state.collapsed.clear();
+      state.categories.forEach(cat => state.collapsed.add(cat.id));
+
+      // Parse notes (after "Notes" header)
+      let notes = '';
+      for (let i = dataStartIndex; i < lines.length; i++) {
+        const cells = lines[i];
+        if (cells[0] && cells[0].replace(/"/g, '').trim() === 'Notes' && cells[1]) {
+          notes = cells[1].replace(/"/g, '').trim();
+          break;
+        }
+      }
+      state.notes = notes;
+
+      // Render
+      showScreen('screen-budget');
+      document.getElementById('budget-title').textContent = state.title;
+      document.getElementById('role-badge').textContent = state.role === 'scoutmaster' ? 'Scoutmaster' : (state.role === 'quartermaster' ? 'Quartermaster' : 'Budget');
+      populateMetaFields();
+      renderBudget();
+      saveState();
+      alert(`Imported ${categories.length} categories with ${categories.reduce((s, c) => s + c.items.length, 0)} items.`);
+    } catch (err) {
+      console.error('Import error:', err);
+      alert('Failed to import CSV. Make sure it is a valid ScoutBudget export file.');
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = ''; // reset so same file can be re-selected
+}
+
+// Simple CSV line parser that handles quoted fields
+function parseCSVLines(text) {
+  const lines = [];
+  const rows = text.split(/\r?\n/);
+  for (const row of rows) {
+    if (!row.trim()) continue;
+    const cells = [];
+    let cell = '';
+    let inQuotes = false;
+    for (let i = 0; i < row.length; i++) {
+      const ch = row[i];
+      if (ch === '"') {
+        if (inQuotes && row[i + 1] === '"') {
+          cell += '"';
+          i++;
+        } else {
+          inQuotes = !inQuotes;
+        }
+      } else if (ch === ',' && !inQuotes) {
+        cells.push(cell);
+        cell = '';
+      } else {
+        cell += ch;
+      }
+    }
+    cells.push(cell);
+    lines.push(cells);
+  }
+  return lines;
 }
 
 // ─── START ───
