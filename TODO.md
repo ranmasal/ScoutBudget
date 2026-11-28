@@ -8,6 +8,8 @@
 - [x] CSV Import function — import previously exported ScoutBudget CSV files
 - [x] Updated `launch-scouterbot.bat` to auto-start backend server
 
+- [x] Venturing Crew role: Activity Budgets, Crew Operating Budget (510-279), Financial Position, Income & Expenses, Treasurer Report, with print/PDF, Excel, email and crew file sharing
+
 ## Feedback Implemented
 
 1. **Feedback 1**: Added hero headline "Simple troop budget planning for outings and annual costs" with 3 benefit bullets describing the problem it solves for scout leaders and parents.

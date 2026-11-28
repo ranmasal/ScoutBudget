@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>ScoutBudget — Scouting America Budget Planner</title>
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="venturing.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 </head>
@@ -20,6 +21,7 @@
         </div>
       </div>
       <div class="header-actions">
+        <button id="btn-venturing" class="btn btn-secondary" title="Open the Venturing Crew budgets">⚜ Venturing Crew</button>
         <button id="btn-new-budget" class="btn btn-secondary" title="Start a new budget">+ New Budget</button>
         <button id="btn-import-csv" class="btn btn-secondary" title="Import from CSV">📤 Import CSV</button>
         <input type="file" id="file-import" accept=".csv" style="display:none" />
@@ -52,6 +54,11 @@
           <div class="role-icon">🎒</div>
           <h3>Quartermaster</h3>
           <p>Budget for equipment: trailer, chuck boxes, cooking gear, tents, tools, and maintenance.</p>
+        </button>
+        <button class="role-card" data-role="venturing">
+          <div class="role-icon">🧭</div>
+          <h3>Venturing Crew</h3>
+          <p>Activity budgets for Activity Chairs, plus the Crew Operating Budget, records, and reports for the Treasurer.</p>
         </button>
       </div>
     </section>
@@ -104,6 +111,9 @@
         <textarea id="budget-notes" placeholder="Add any notes about assumptions, fundraising plans, or special considerations..."></textarea>
       </div>
     </section>
+
+    <!-- VENTURING CREW SCREEN (rendered by venturing.js) -->
+    <section id="screen-venturing" class="screen"></section>
   </div>
 
   <!-- ADD LINE ITEM MODAL -->
@@ -175,6 +185,7 @@
   </div>
 
   <script src="app.js"></script>
+  <script src="venturing.js"></script>
 </body>
 </html>
 

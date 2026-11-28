@@ -216,6 +216,35 @@ Notes save automatically as you type.
 
 ---
 
+## Venturing Crew
+
+The third card on the welcome screen, **Venturing Crew**, is for crew officers. It is separate from the Scoutmaster and Quartermaster budgets and is saved on its own, so switching between them never loses anything. You can also open it any time with the **⚜ Venturing Crew** button at the top of the page.
+
+Inside it are six tabs:
+
+| Tab | Who uses it | What it does |
+|-----|-------------|--------------|
+| **Crew Info** | Treasurer | Crew number, youth and adult counts, officers and Advisors. These names fill in the signature lines on the printed forms. |
+| **Activity Budgets** | Activity Chair | One budget per activity, using the cost lines from the Venturing Activity Planning Worksheet ("How much will it cost?"). Each item is per person, a shared total, or a percentage, and is marked Confirmed, Estimated or Unknown. Shows the total, the per-person cost, how the crew will pay for it, and a participant payment schedule. Moves from Draft to Submitted, Approved and Closed. |
+| **Crew Operating Budget** | Treasurer | The Crew Operating Budget Worksheet (Form 510-279): program expenses, activities (filled in from the Activity Budgets), income, total fundraising need, fundraiser sales goal, goal per member, camp fees and optional high adventure. Starts blank. |
+| **Financial Position** | Treasurer | Account balance minus money committed, bills owed and restricted funds, giving the amount available to spend. |
+| **Income & Expenses** | Treasurer | A record of every payment in and out, tagged to an activity, with method, who approved it and whether a receipt was kept. Fills in the "Actual" column of each Activity Budget. |
+| **Treasurer Report** | Treasurer | Balance, income and expenses for a period, budget vs. actual for each activity, and deadlines in the next 60 days. |
+
+### Printing, PDF, Excel and email
+
+- **Print / PDF** prints only the current worksheet, laid out like a paper form with signature lines. Choose "Save as PDF" in the print window to make a PDF.
+- **Excel** downloads the Activity Budget or Crew Operating Budget as an .xlsx file with working formulas. It needs an internet connection the first time.
+- **Email** opens your email app with a summary already written. Attach the PDF you saved. On a phone it opens the share menu.
+- **CSV** (Income & Expenses) downloads the payment record for a spreadsheet.
+
+### Sharing between officers
+
+- **Send to Treasurer** (on an Activity Budget) saves the activity as a small file. The Activity Chair emails it to the Treasurer, who loads it with **Import from Activity Chair**.
+- **Save crew file** saves everything to one file for backup or for moving to another computer. **Open crew file** loads it back.
+
+---
+
 ## Exporting Your Budget
 
 ### Save as a Spreadsheet (CSV)

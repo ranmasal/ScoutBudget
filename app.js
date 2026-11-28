@@ -192,6 +192,7 @@ function showScreen(id) {
 
 // ─── ROLE SELECTION ───
 function selectRole(role) {
+  if (role === 'venturing') { window.openVenturing(); return; }
   state.role = role;
   const tpl = DEFAULT_TEMPLATES[role];
   state.title = tpl.title;
