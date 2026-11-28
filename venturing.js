@@ -20,21 +20,33 @@
   // Program expense rows of the Crew Operating Budget Worksheet (Form 510-279).
   // count: which crew count fills "No. of Venturers/Adults" by default.
   const OP_EXPENSES = [
-    { key: 'regYouth', label: 'Registration - Youth', desc: 'Total youth', count: 'youth' },
-    { key: 'regAdult', label: 'Registration - Adult', desc: 'Total adults', count: 'adult' },
-    { key: 'magazine', label: 'Magazine subscriptions', desc: 'Total subscriptions', count: 'manual' },
-    { key: 'charter', label: 'Unit charter fee', desc: 'Yearly flat fee', count: 'flat' },
-    { key: 'activityFee', label: 'Council activity fee (varies)', desc: 'Yearly per primary registered person', count: 'members' },
-    { key: 'awards', label: 'Awards & ranks', desc: 'Purchase through Scout Shop', count: 'members' },
-    { key: 'district', label: 'District events', desc: 'Camporees', count: 'members' },
-    { key: 'districtOther', label: 'District events', desc: 'Other', count: 'members' },
+    { key: 'regYouth', label: 'Registration - Youth', desc: 'National membership fee, total youth', count: 'youth' },
+    { key: 'regAdult', label: 'Registration - Adult', desc: 'National membership fee, total adults', count: 'adult' },
+    { key: 'magazine', label: 'Scout Life magazine (optional)', desc: 'Total subscriptions', count: 'manual' },
+    { key: 'charter', label: 'Unit renewal fee', desc: 'Yearly flat fee paid at charter renewal', count: 'flat' },
+    { key: 'activityFee', label: 'Council program fee (varies)', desc: 'Yearly per registered member, set by your council', count: 'members' },
+    { key: 'awards', label: 'Awards & ranks', desc: 'Venturing, Discovery, Pathfinder and Summit ranks; other awards', count: 'members' },
+    { key: 'district', label: 'District & council events', desc: 'Venturing events, rendezvous', count: 'members' },
+    { key: 'districtOther', label: 'District & council events', desc: 'Other', count: 'members' },
     { key: 'special', label: 'Special activities', desc: '', count: 'members' },
-    { key: 'handbooks', label: 'Handbooks', desc: 'One for each new Venturer', count: 'manual' },
-    { key: 'training', label: 'Training', desc: 'ILSC, Powder Horn, Kodiak, NYLT, NAYLE, etc.', count: 'manual' },
+    { key: 'handbooks', label: 'Handbooks', desc: 'Venturing Handbook for each new Venturer', count: 'manual' },
+    { key: 'training', label: 'Youth training', desc: 'ILSC, NYLT, NAYLE, Wilderness First Aid, Leave No Trace', count: 'manual' },
     { key: 'equipment', label: 'Crew equipment purchases', desc: 'Tents, cook stoves, etc.', count: 'flat' },
-    { key: 'advisorCamp', label: 'Advisor camp fees', desc: '', count: 'manual' },
-    { key: 'advisorRecog', label: 'Advisor recognition', desc: 'Thank yous, veterans awards, etc.', count: 'flat' },
+    { key: 'advisorCamp', label: 'Advisor camp & training fees', desc: 'Camp fees, Wood Badge, Philmont Training Center', count: 'manual' },
+    { key: 'advisorRecog', label: 'Advisor recognition', desc: 'Thank-yous and recognition for Advisors and volunteers', count: 'flat' },
   ];
+
+  // Descriptions copied from the original 510-279 sample. Saved crews that still
+  // have one of these get the current wording on load.
+  const OLD_DESCS = {
+    regYouth: ['Total youth'], regAdult: ['Total adults'], charter: ['Yearly flat fee'],
+    activityFee: ['Yearly per primary registered person'], awards: ['Purchase through Scout Shop'],
+    district: ['Camporees'], handbooks: ['One for each new Venturer'],
+    training: ['ILSC, Powder Horn, Kodiak, NYLT, NAYLE, etc.'], advisorCamp: [''],
+    advisorRecog: ['Thank yous, veterans awards, etc.']
+  };
+  const OLD_HIGH_ADVENTURE = 'Philmont, Sea Base, Northern Tier, jamboree, etc.';
+  const HIGH_ADVENTURE = 'Philmont, Sea Base, Northern Tier, Summit Bechtel Reserve, National Jamboree';
 
   // ─── STATE ───
   let crew = load();
@@ -64,7 +76,7 @@
         includeParticipantIncome: true,
         commission: '', fundraiserMembers: '',
         campFee: '', campCount: '',
-        highAdventureCost: '', highAdventureCount: '', highAdventureDesc: 'Philmont, Sea Base, Northern Tier, jamboree, etc.',
+        highAdventureCost: '', highAdventureCount: '', highAdventureDesc: HIGH_ADVENTURE,
         dateCompleted: '', notes: ''
       },
       position: {
@@ -78,9 +90,21 @@
   function load() {
     try {
       const raw = localStorage.getItem(V_KEY);
-      if (raw) return Object.assign(blankCrew(), JSON.parse(raw));
+      if (raw) return migrate(Object.assign(blankCrew(), JSON.parse(raw)));
     } catch (e) { console.error('Venturing data could not be loaded', e); }
     return blankCrew();
+  }
+
+  function migrate(c) {
+    const ops = c.operating && c.operating.expenses;
+    if (ops) {
+      OP_EXPENSES.forEach(r => {
+        if (!ops[r.key]) ops[r.key] = { cost: '', count: '', desc: r.desc };
+        else if ((OLD_DESCS[r.key] || []).includes(ops[r.key].desc)) ops[r.key].desc = r.desc;
+      });
+    }
+    if (c.operating && c.operating.highAdventureDesc === OLD_HIGH_ADVENTURE) c.operating.highAdventureDesc = HIGH_ADVENTURE;
+    return c;
   }
 
   function save() {
@@ -1108,7 +1132,7 @@
         if (data.type !== 'scoutbudget-crew') { alert('That is not a ScoutBudget crew file.'); return; }
         if (!confirm('Replace the crew data in this browser with this file?')) return;
         delete data.type;
-        crew = Object.assign(blankCrew(), data);
+        crew = migrate(Object.assign(blankCrew(), data));
         currentActivityId = null; save(); render();
       });
       return;
