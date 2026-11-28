@@ -210,6 +210,11 @@ body.venturing-mode #btn-venturing { display: none; }
 #screen-venturing .v-sign-date input { max-width: 170px; min-height: 32px; font-size: 13px; }
 
 #screen-venturing .print-only { display: none; }
+#screen-venturing .v-note {
+  background: #eef4fb; border: 1px solid #c9dcf2; border-radius: 10px; padding: 12px 14px; font-size: 13px; line-height: 1.5; margin-bottom: 12px;
+}
+#screen-venturing .v-note .v-actions { margin-top: 8px; }
+#screen-venturing .v-note .v-check { margin-top: 0; }
 
 @media (max-width: 768px) {
   #screen-venturing .v-card { padding: 14px; }

@@ -45,6 +45,11 @@
     training: ['ILSC, Powder Horn, Kodiak, NYLT, NAYLE, etc.'], advisorCamp: [''],
     advisorRecog: ['Thank yous, veterans awards, etc.']
   };
+  // Scouting America national fees effective January 1, 2027 (per year).
+  // Council program fees vary and are entered by the crew.
+  const FEES_2027 = { youth: 96, adult: 72, unit: 120 };
+  const CARD_FEE_PCT = 3;
+
   const OLD_HIGH_ADVENTURE = 'Philmont, Sea Base, Northern Tier, jamboree, etc.';
   const HIGH_ADVENTURE = 'Philmont, Sea Base, Northern Tier, Summit Bechtel Reserve, National Jamboree';
 
@@ -61,7 +66,7 @@
     return {
       version: 1,
       info: {
-        crewNumber: '', charteredOrg: '', district: '', programYear: String(year),
+        crewNumber: '', charteredOrg: '', district: '', programYear: String(year), renewalDue: '',
         youth: '', adults: '',
         advisor: '', associateAdvisor: '', committeeChair: '',
         president: '', vpProgram: '', vpAdmin: '', vpComms: '', treasurer: '', fundraiserChair: ''
@@ -77,6 +82,7 @@
         commission: '', fundraiserMembers: '',
         campFee: '', campCount: '',
         highAdventureCost: '', highAdventureCount: '', highAdventureDesc: HIGH_ADVENTURE,
+        payByCard: false,
         dateCompleted: '', notes: ''
       },
       position: {
@@ -247,7 +253,9 @@
     });
     const extras = op.extraExpenses.map(x => ({ x, total: num(x.cost) * num(x.count) }));
     const acts = opActivities();
-    const expenseTotal = rows.reduce((s, r) => s + r.total, 0)
+    const renewalBase = rows.filter(r => ['regYouth', 'regAdult', 'charter'].includes(r.row.key)).reduce((s, r) => s + r.total, 0);
+    const cardFee = op.payByCard ? renewalBase * CARD_FEE_PCT / 100 : 0;
+    const expenseTotal = rows.reduce((s, r) => s + r.total, 0) + cardFee
       + extras.reduce((s, r) => s + r.total, 0)
       + acts.reduce((s, r) => s + r.total, 0);
     const dues = num(op.duesRate) * num(op.duesCount);
@@ -264,7 +272,7 @@
     const campSales = commission > 0 ? camp / commission : 0;
     const campPerVenturer = commission > 0 ? num(op.campFee) / commission : 0;
     const highAdventure = num(op.highAdventureCost) * num(op.highAdventureCount);
-    return { rows, extras, acts, expenseTotal, dues, participantIncome, income, need, commission,
+    return { rows, extras, acts, renewalBase, cardFee, expenseTotal, dues, participantIncome, income, need, commission,
       salesGoal, members, perMember, camp, campSales, campPerVenturer, highAdventure };
   }
 
@@ -338,6 +346,7 @@
           ${field('Chartered organization', 'info.charteredOrg')}
           ${field('District', 'info.district')}
           ${field('Program year', 'info.programYear')}
+          ${field('Charter & membership renewal due', 'info.renewalDue', { type: 'date' })}
           ${field('Projected number of Venturers (youth)', 'info.youth', { type: 'number' })}
           ${field('Number of adults', 'info.adults', { type: 'number' })}
         </div>
@@ -604,11 +613,17 @@
           <h3>Crew Operating Budget</h3>
           <div class="v-muted">Crew Operating Budget Worksheet (Form 510-279) · ${esc(crewLabel())} · Program year ${esc(info.programYear)}</div>
         </div>
+        <div class="v-note no-print">
+          <strong>2027 fees and the new February renewal.</strong> Scouting America's national fees from January 1, 2027 are $${FEES_2027.youth} per youth (including Venturers), $${FEES_2027.adult} per adult and $${FEES_2027.unit} for the unit renewal. Your council's program fee is added on top and varies by council. By February 2028 every unit and member renews in February, together. Units renewing in the January 2027 cycle pay a prorated unit fee (13 months through February 29, 2028), and members are prorated to February. Card payments add a ${CARD_FEE_PCT}% usage fee; ACH has none.
+          <div class="v-actions"><button class="btn btn-secondary" data-act="fill-fees">Fill in 2027 national fees</button>
+          <label class="v-check">${input('operating.payByCard', { type: 'checkbox', label: 'Paying renewal by card' })} Paying renewal by card (adds ${CARD_FEE_PCT}%)</label></div>
+        </div>
         <p class="v-help no-print">Enter your crew's own figures. Leave "No." blank to use the counts from Crew Info (shown in grey). Activities come from the Activity Budgets marked "Include in the Crew Operating Budget"; you can also add activities that don't have a budget yet.</p>
         <div class="v-table-wrap"><table class="v-table v-op">
           <thead>${head}</thead>
           <tbody>
             ${rows.slice(0, 6).join('')}
+            ${c.cardFee ? `<tr class="v-auto"><td>Card usage fee on renewal</td><td class="v-muted">${CARD_FEE_PCT}% of registration and unit renewal</td><td></td><td></td><td class="num">${money(c.cardFee)}</td></tr>` : ''}
             <tr class="v-section"><th colspan="5">Activities <span class="v-muted no-print">· count activities at ${input('operating.activityBasis', { type: 'select', label: 'Activity amount', options: [
               { value: 'full', label: 'full cost (participant payments shown as income)' }, { value: 'crew', label: 'crew-paid share only' }] })}</span></th></tr>
             ${actRows || '<tr><td colspan="5" class="v-muted">No activities yet.</td></tr>'}
@@ -776,6 +791,10 @@
       c.lines.forEach(x => { if (x.line.due && x.line.due <= hz) deadlines.push({ date: x.line.due, what: `${a.name || 'Activity'}: ${x.line.label}`, amount: x.total, past: x.line.due < now }); });
       a.payments.forEach(pm => { if (pm.due && pm.due <= hz) deadlines.push({ date: pm.due, what: `${a.name || 'Activity'}: participant ${pm.label || 'payment'} due`, amount: num(pm.amount) * c.people, past: pm.due < now, incoming: true }); });
     });
+    if (crew.info.renewalDue && crew.info.renewalDue <= hz) {
+      const oc = operatingCalc();
+      deadlines.push({ date: crew.info.renewalDue, what: 'Unit charter and membership renewal', amount: oc.renewalBase + oc.cardFee, past: crew.info.renewalDue < now });
+    }
     deadlines.sort((x, y) => x.date.localeCompare(y.date));
     return { income, expenses, p, acts, deadlines };
   }
@@ -959,6 +978,7 @@
       const first = R();
       const addRow = (label, desc, cost, count) => { const r = R(); rows.push([label, desc || '', num(cost), num(count), { f: `C${r}*D${r}`, z: M }]); };
       c.rows.slice(0, 6).forEach(x => addRow(x.row.label, x.e.desc, x.e.cost, x.count));
+      if (c.cardFee) rows.push(['Card usage fee on renewal', `${CARD_FEE_PCT}% of registration and unit renewal`, '', '', { f: `${CARD_FEE_PCT}/100*(E${first}+E${first + 1}+E${first + 3})`, z: M }]);
       rows.push(['Activities', 'Location']);
       c.acts.forEach(a => addRow(a.label, a.location, a.perPerson, a.count));
       c.rows.slice(6).forEach(x => addRow(x.row.label, x.e.desc, x.e.cost, x.count));
@@ -1109,6 +1129,13 @@
       case 'del-op-activity': crew.operating.manualActivities.splice(i, 1); break;
       case 'add-op-extra': crew.operating.extraExpenses.push({ label: '', desc: '', cost: '', count: '' }); break;
       case 'del-op-extra': crew.operating.extraExpenses.splice(i, 1); break;
+      case 'fill-fees': {
+        const ex = crew.operating.expenses;
+        [['regYouth', FEES_2027.youth], ['regAdult', FEES_2027.adult], ['charter', FEES_2027.unit]].forEach(([k, v]) => {
+          if (ex[k].cost === '' || ex[k].cost == null) ex[k].cost = String(v);
+        });
+        break;
+      }
       case 'xlsx-operating': xlsxOperating(); return;
       case 'email-operating': email(`Crew Operating Budget ${crew.info.programYear} (${crewLabel()})`, operatingSummaryText()); return;
       case 'add-pos': crew.position[btn.dataset.key].push({ desc: '', amount: '' }); break;
