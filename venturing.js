@@ -24,7 +24,7 @@
     { key: 'regAdult', label: 'Registration - Adult', desc: 'National membership fee, total adults', count: 'adult' },
     { key: 'magazine', label: 'Scout Life magazine (optional)', desc: 'Total subscriptions', count: 'manual' },
     { key: 'charter', label: 'Unit renewal fee', desc: 'Yearly flat fee paid at charter renewal', count: 'flat' },
-    { key: 'activityFee', label: 'Council program fee (varies)', desc: 'Yearly per registered member, set by your council', count: 'members' },
+    { key: 'activityFee', label: 'Council program fee (only if billed separately)', desc: 'Leave blank if your council\'s per-member amount already includes it', count: 'members' },
     { key: 'awards', label: 'Awards & ranks', desc: 'Venturing, Discovery, Pathfinder and Summit ranks; other awards', count: 'members' },
     { key: 'district', label: 'District & council events', desc: 'Venturing events, rendezvous', count: 'members' },
     { key: 'districtOther', label: 'District & council events', desc: 'Other', count: 'members' },
@@ -40,7 +40,7 @@
   // have one of these get the current wording on load.
   const OLD_DESCS = {
     regYouth: ['Total youth'], regAdult: ['Total adults'], charter: ['Yearly flat fee'],
-    activityFee: ['Yearly per primary registered person'], awards: ['Purchase through Scout Shop'],
+    activityFee: ['Yearly per primary registered person', 'Yearly per registered member, set by your council'], awards: ['Purchase through Scout Shop'],
     district: ['Camporees'], handbooks: ['One for each new Venturer'],
     training: ['ILSC, Powder Horn, Kodiak, NYLT, NAYLE, etc.'], advisorCamp: [''],
     advisorRecog: ['Thank yous, veterans awards, etc.']
@@ -614,7 +614,7 @@
           <div class="v-muted">Crew Operating Budget Worksheet (Form 510-279) · ${esc(crewLabel())} · Program year ${esc(info.programYear)}</div>
         </div>
         <div class="v-note no-print">
-          <strong>2027 fees and the new February renewal.</strong> Scouting America's national fees from January 1, 2027 are $${FEES_2027.youth} per youth (including Venturers), $${FEES_2027.adult} per adult and $${FEES_2027.unit} for the unit renewal. Your council's program fee is added on top and varies by council. By February 2028 every unit and member renews in February, together. Units renewing in the January 2027 cycle pay a prorated unit fee (13 months through February 29, 2028), and members are prorated to February. Card payments add a ${CARD_FEE_PCT}% usage fee; ACH has none.
+          <strong>2027 fees and the new February renewal.</strong> Scouting America's national fees from January 1, 2027 are $${FEES_2027.youth} per youth (including Venturers), $${FEES_2027.adult} per adult and $${FEES_2027.unit} for the unit renewal. Many councils, including Flint River, bill one combined amount per member that already includes their council fee. If yours does, enter that combined amount in the registration rows and leave the council program fee row blank so it isn't counted twice. By February 2028 every unit and member renews in February, together. Units renewing in the January 2027 cycle pay a prorated unit fee (13 months through February 29, 2028), and members are prorated to February. Card payments add a ${CARD_FEE_PCT}% usage fee; ACH has none.
           <div class="v-actions"><button class="btn btn-secondary" data-act="fill-fees">Fill in 2027 national fees</button>
           <label class="v-check">${input('operating.payByCard', { type: 'checkbox', label: 'Paying renewal by card' })} Paying renewal by card (adds ${CARD_FEE_PCT}%)</label></div>
         </div>
